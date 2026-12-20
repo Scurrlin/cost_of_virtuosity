@@ -106,6 +106,21 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* iOS 26 Safari tints its bottom toolbar from fixed elements at the bottom edge.
+   This empty, transparent strip sits on top so Safari reads it instead.
+   Rollback: delete this block. */
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background: transparent;
+    z-index: 2147483647;
+    pointer-events: none;
+}
+
 .content a,
 .content a:visited,
 .content a:hover,
@@ -126,6 +141,8 @@ body {
     background: var(--color-header-footer);
     color: var(--color-header-footer-text);
     padding: 60px 40px;
+    padding-left: max(40px, env(safe-area-inset-left));
+    padding-right: max(40px, env(safe-area-inset-right));
     text-align: center;
 }
 
@@ -146,7 +163,7 @@ body {
 .theme-toggle {
     position: fixed;
     top: 16px;
-    right: max(16px, calc((100% - 1440px) / 2 + 16px));
+    right: max(calc(16px + env(safe-area-inset-right)), calc((100% - 1440px) / 2 + 16px));
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -500,6 +517,9 @@ body {
     background: var(--color-header-footer);
     color: var(--color-header-footer-text);
     padding: 60px 40px;
+    padding-left: max(40px, env(safe-area-inset-left));
+    padding-right: max(40px, env(safe-area-inset-right));
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
     text-align: center;
 }
 
