@@ -703,6 +703,11 @@ body::after {
     .key-findings {
         padding: 15px;
     }
+
+    .methodology ul,
+    .key-findings ul {
+        padding-left: 20px;
+    }
     
     /* Hide dashboards on mobile */
     .tableauViz,
