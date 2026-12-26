@@ -121,6 +121,37 @@ body::after {
     pointer-events: none;
 }
 
+/* Keyboard focus: a box in the text's own color, no bigger than the words, button, or field it marks. */
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+a:focus-visible {
+    border-radius: 3px;
+}
+
+/* The link blues are too pale here for the box to stand out */
+.toc a:focus-visible {
+    outline-color: var(--color-heading);
+}
+
+/* Buttons: just inside the edge */
+.copy-button:focus-visible,
+.back-to-top:focus-visible {
+    outline-offset: -5px;
+}
+
+.theme-toggle:focus-visible,
+.social-icon:focus-visible,
+.code-section summary:focus-visible {
+    outline-offset: -2px;
+}
+
+.back-to-top:focus-visible {
+    border-radius: 12px;
+}
+
 .content a,
 .content a:visited,
 .content a:hover,
@@ -184,11 +215,6 @@ body::after {
 .theme-toggle:hover {
     background: var(--color-panel);
     box-shadow: var(--shadow-container);
-}
-
-.theme-toggle:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
 }
 
 .theme-icon {
