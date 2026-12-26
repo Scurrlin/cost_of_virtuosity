@@ -152,6 +152,13 @@ a:focus-visible {
     border-radius: 12px;
 }
 
+/* Only for the Tab key. data-pointer is on from the first click or tap until Tab is pressed (see main.js). */
+html[data-pointer] :focus-visible,
+html[data-pointer] :focus-visible *,
+html[data-pointer] :focus-visible::before {
+    outline: none !important;
+}
+
 .content a,
 .content a:visited,
 .content a:hover,
