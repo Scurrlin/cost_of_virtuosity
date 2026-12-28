@@ -335,10 +335,6 @@ html[data-pointer] :focus-visible::before {
     color-scheme: light;
 }
 
-.chart-note {
-    font-size: 0.9em;
-}
-
 .dashboard-header {
     background: var(--color-dashboard-header);
     padding: 15px 20px;
