@@ -46,7 +46,7 @@ function initTableauViz(vizId) {
     if (!vizElement) return;
 
     vizElement.style.width = '800px';
-    vizElement.style.height = '627px';
+    vizElement.style.height = vizHeights[vizId] || '627px';
     vizElement.className = 'tableauViz';
 
     var scriptElement = document.createElement('script');
@@ -70,7 +70,13 @@ const dashboardIds = [
     'viz1757276660099',  // Enrollment w/o Berklee
     'viz1757276680506',  // Enrollment (All institutions)
     'viz1757282252334',  // Total Enrollment 2022
+    'viz1798403325170',  // Master Dashboard
 ];  
+
+// Every other viz is 627px tall (see --viz-height in index.html for the space it holds)
+const vizHeights = {
+    'viz1798403325170': '2109px',  // Master Dashboard
+};
 
 function initAllTableauViz() {
     if (isMobileDevice()) return;

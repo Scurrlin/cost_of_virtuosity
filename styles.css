@@ -335,6 +335,10 @@ html[data-pointer] :focus-visible::before {
     color-scheme: light;
 }
 
+.chart-note {
+    font-size: 0.9em;
+}
+
 .dashboard-header {
     background: var(--color-dashboard-header);
     padding: 15px 20px;
@@ -644,7 +648,7 @@ html[data-pointer] :focus-visible::before {
 
 /* Hold card shape until Tableau viz renders */
 .tableauPlaceholder {
-    min-height: 627px;
+    min-height: var(--viz-height, 627px);
     background: var(--color-dashboard-surface);
     z-index: 0;
 }
@@ -692,9 +696,9 @@ html[data-pointer] :focus-visible::before {
         line-height: 1.6;
     }
 
-    /* Preserve the mobile dashboard shell in narrow landscape layouts. */
+    /* The phone SVG sets the card height. */
     .tableauPlaceholder {
-        min-height: 627px;
+        min-height: 0;
     }
     
     .header {
@@ -748,20 +752,9 @@ html[data-pointer] :focus-visible::before {
         display: none !important;
     }
     
-    /* Keep local SVG placeholders visible on mobile */
-    .viz-placeholder {
-        display: block !important;
-        height: 627px;
-        overflow: auto;
-        border-radius: 0 0 8px 8px;
-    }
-    
-    .viz-placeholder img {
-        width: auto;
-        height: auto;
-        min-width: 800px;
-        display: block;
-        border-radius: 0;
+    /* Phones show the SVGs in assets/phone, sized to fit the card */
+    .tableauPlaceholder .viz-placeholder {
+        position: static;
     }
 }
 
