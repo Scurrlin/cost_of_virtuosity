@@ -65,7 +65,7 @@
     --color-dashboard-border: var(--color-border);
     --color-toc-text: #333333;
     --color-toc-heading: #2c3e50;
-    --color-toc-link: #3498db;
+    --color-toc-link: #2c3e50;
     --color-toc-accent: #3498db;
     --color-toc-surface: #ecf0f1;
 }
@@ -129,11 +129,6 @@ body::after {
 
 a:focus-visible {
     border-radius: 3px;
-}
-
-/* The link blues are too pale here for the box to stand out */
-.toc a:focus-visible {
-    outline-color: var(--color-heading);
 }
 
 /* Buttons: just inside the edge */
@@ -252,6 +247,8 @@ html[data-pointer] :focus-visible::before {
 
 .content {
     padding: 40px;
+    padding-left: max(40px, env(safe-area-inset-left));
+    padding-right: max(40px, env(safe-area-inset-right));
     max-width: 800px;
     margin: 0 auto;
 }
@@ -265,25 +262,45 @@ html[data-pointer] :focus-visible::before {
 }
 
 .toc h2 {
-    margin-top: 0;
+    margin: 0 0 16px;
     color: var(--color-toc-heading);
 }
 
 .toc ul {
     list-style: none;
-    padding-left: 0;
+    margin: 0;
+    padding: 0;
 }
 
-.toc li {
-    margin: 8px 0;
+.toc > ul > li + li {
+    margin-top: 20px;
+}
+
+.toc ul ul {
+    padding-left: 20px;
+}
+
+.toc ul ul li {
+    margin-top: 5px;
 }
 
 .toc a {
-    color: var(--color-toc-link);
+    position: relative;
     text-decoration: none;
-    font-weight: 500;
 }
 
+.toc > ul > li > a {
+    font-weight: 600;
+}
+
+/* Taller tap area. The focus box still fits the words. */
+.toc a::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+}
+
+.toc a,
 .toc a:visited,
 .toc a:active,
 .toc a:focus,
@@ -293,6 +310,12 @@ html[data-pointer] :focus-visible::before {
 
 .toc a:hover {
     text-decoration: underline;
+}
+
+/* Contents links stop below the theme button */
+.section[id],
+.dashboard-container[id] {
+    scroll-margin-top: 60px;
 }
 
 .section {
@@ -373,16 +396,17 @@ html[data-pointer] :focus-visible::before {
 }
 
 /* Center Curtis profile when grid has 2 columns */
-@media (min-width: 660px) {
+@media (min-width: 700px) {
     .school-grid .school-card:nth-child(5) {
         grid-column: 1 / -1;
-        max-width: 50%;
+        box-sizing: border-box;
+        max-width: calc(50% - 10px);
         margin: 0 auto;
         transition: all 0.3s ease;
     }
 }
 
-@media (max-width: 659px) {
+@media (max-width: 699px) {
     .school-grid .school-card:nth-child(5) {
         grid-column: auto;
         max-width: none;
@@ -672,10 +696,23 @@ html[data-pointer] :focus-visible::before {
     height: auto;
 }
 
-/* Landscape phones: remove fixed min-height since Tableau never loads */
-@media (max-height: 500px) and (orientation: landscape) {
+/* Tablets and phones show the SVGs, which set the card height. Tableau never loads here.
+   Keep in step with staticCharts in main.js. */
+@media (max-width: 900px), (max-height: 500px) and (orientation: landscape) {
+    /* !important clears the fixed size Tableau leaves behind when a loaded window is narrowed */
     .tableauPlaceholder {
-        min-height: auto;
+        min-height: 0;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .tableauPlaceholder .viz-placeholder {
+        position: static;
+    }
+
+    .tableauViz,
+    .tableauViz-pending {
+        display: none !important;
     }
 }
 
@@ -692,11 +729,6 @@ html[data-pointer] :focus-visible::before {
         line-height: 1.6;
     }
 
-    /* The phone SVG sets the card height. */
-    .tableauPlaceholder {
-        min-height: 0;
-    }
-    
     .header {
         padding: 40px 20px;
     }
@@ -740,17 +772,6 @@ html[data-pointer] :focus-visible::before {
     .methodology ul,
     .key-findings ul {
         padding-left: 20px;
-    }
-    
-    /* Hide dashboards on mobile */
-    .tableauViz,
-    .tableauViz-pending {
-        display: none !important;
-    }
-    
-    /* Phones show the SVGs in assets/phone, sized to fit the card */
-    .tableauPlaceholder .viz-placeholder {
-        position: static;
     }
 }
 

@@ -4,10 +4,9 @@ window.addEventListener('keydown', (event) => {
     if (event.key === 'Tab' && !event.ctrlKey && !event.metaKey) delete document.documentElement.dataset.pointer;
 }, true);
 
-// Check if mobile
-function isMobileDevice() {
-    return window.innerWidth <= 450;
-}
+// Tablets and phones, either way up, show the SVGs. Loading Tableau on a phone crashes the page.
+// Keep in step with the matching media query in styles.css.
+const staticCharts = window.matchMedia('(max-width: 900px), (max-height: 500px) and (orientation: landscape)');
 
 function initThemeToggle() {
     var toggle = document.getElementById('theme-toggle');
@@ -37,7 +36,7 @@ function initThemeToggle() {
 }
 
 function initTableauViz(vizId) {
-    if (isMobileDevice()) return;
+    if (staticCharts.matches) return;
 
     var divElement = document.getElementById(vizId);
     if (!divElement) return;
@@ -79,7 +78,7 @@ const vizHeights = {
 };
 
 function initAllTableauViz() {
-    if (isMobileDevice()) return;
+    if (staticCharts.matches) return;
 
     var observer = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
